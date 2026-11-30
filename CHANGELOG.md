@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.23.12](https://github.com/SquadRules/mcp/compare/v5.23.11...v5.23.12) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** bump @lancedb/lancedb from 0.42.0-beta.29 to 0.42.0-beta.38 ([#357](https://github.com/SquadRules/mcp/issues/357)) ([bbd18ca](https://github.com/SquadRules/mcp/commit/bbd18ca6ef48d69847be03f6b7a6dc6fe0d78bcd))
+* **deps:** bump the npm-production-minor-patch group with 9 updates ([#356](https://github.com/SquadRules/mcp/issues/356)) ([1a6557c](https://github.com/SquadRules/mcp/commit/1a6557c2b2d972264471d592abdf954f9ec4da1a))
+
 ## [5.23.11](https://github.com/SquadRules/mcp/compare/v5.23.10...v5.23.11) (2026-11-27)
 
 
