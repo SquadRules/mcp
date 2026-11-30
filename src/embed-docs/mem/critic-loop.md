@@ -1,5 +1,5 @@
 ---
-version: "5.23.11"
+version: "5.23.12"
 slug: critic-loop
 title: Critic Loop
 ---
