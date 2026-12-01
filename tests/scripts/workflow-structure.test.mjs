@@ -59,8 +59,13 @@ test('integration single lane is required and runs correct tests', () => {
   assert.deepEqual(single.needs, ['build'], 'Single lane consumes the build matrix artifact');
   assert.equal(single['continue-on-error'], undefined, 'Single lane is required (not advisory)');
   assert.ok(integration.jobs['integration-pass'].needs.includes('verify-integration-single'));
+  assert.deepEqual(single.strategy.matrix.runner, ['ubuntu-latest', 'ubuntu-24.04-arm'], 'SINGLE covers x64 + arm64 real inference (ADR 0041 D7)');
+  assert.equal(single['runs-on'], '${{ matrix.runner }}');
   assert.ok(single.steps.some(s => s.run === 'npm test -- tests/unit'), 'Single lane runs unit tests under zero-config defaults');
-  assert.ok(single.steps.some(s => s.run?.includes('spaces-tool.stdio-simple.test.ts')), 'Single lane runs stdio integration test to verify SINGLE mode end-to-end');
+  const jestRun = single.steps.find(s => s.run?.includes('spaces-tool.stdio-simple.test.ts'))?.run;
+  assert.ok(jestRun?.includes('tests/integration/embedding/golden-vectors.test.ts'), 'SINGLE runs stdio-simple plus the golden-vector gate');
+  const cacheKey = single.steps.find(s => s.id === 'transformers-model-cache').with.key;
+  assert.ok(cacheKey.includes('transformers-model-') && !cacheKey.includes('fastembed'), 'Model cache key follows the transformers runtime');
 });
 
 test('workflows use native path filtering to prevent empty-diff bypass', () => {
@@ -138,7 +143,7 @@ test('release workflow triggers and structure', () => {
   assert.match(releasePlease.if, /github\.event_name == 'push'/);
   assert.equal(releasePlease.permissions.contents, 'read');
   const releasePleaseStep = releasePlease.steps.find(s => s.uses?.startsWith('googleapis/release-please-action@'));
-  assert.equal(releasePleaseStep.uses, 'googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071');
+  assert.equal(releasePleaseStep.uses, 'googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7');
   assert.equal(releasePleaseStep.with.token, '${{ steps.app-token.outputs.token }}');
   assert.equal(releasePleaseStep.with['config-file'], 'release-please-config.json');
   assert.equal(releasePleaseStep.with['manifest-file'], '.release-please-manifest.json');
@@ -175,7 +180,7 @@ test('release auto-merge is correctly configured', () => {
 
   for (const job of [release.jobs['release-please'], syncReleasePr, autoMerge]) {
     const token = job.steps.find(s => s.id === 'app-token');
-    assert.equal(token.uses, 'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349');
+    assert.equal(token.uses, 'actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510');
     assert.equal(token.with['app-id'], '${{ vars.AUTO_APP_ID }}');
     assert.equal(token.with['private-key'], '${{ secrets.AUTO_APP_PRIVATE_KEY }}');
     assert.equal(token.with.repositories, '${{ github.event.repository.name }}');
@@ -231,7 +236,7 @@ test('package.json has correct publish configuration', () => {
 test('dependabot is correctly configured', () => {
   const dependabot = load(readFileSync('.github/dependabot.yml', 'utf8'));
   assert.equal(dependabot.updates.length, 2);
-  assert.ok(dependabot.updates.every(u => u['open-pull-requests-limit'] === 0));
+  assert.ok(dependabot.updates.every(u => u['open-pull-requests-limit'] > 0), 'Dependabot version updates must remain enabled');
 });
 
 test('auto-update workflow sequentially updates, checks, and merges PRs', () => {

@@ -1,5 +1,117 @@
 # Changelog
 
+## [5.23.12](https://github.com/SquadRules/mcp/compare/v5.23.11...v5.23.12) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** bump @lancedb/lancedb from 0.42.0-beta.29 to 0.42.0-beta.38 ([#357](https://github.com/SquadRules/mcp/issues/357)) ([bbd18ca](https://github.com/SquadRules/mcp/commit/bbd18ca6ef48d69847be03f6b7a6dc6fe0d78bcd))
+* **deps:** bump the npm-production-minor-patch group with 9 updates ([#356](https://github.com/SquadRules/mcp/issues/356)) ([1a6557c](https://github.com/SquadRules/mcp/commit/1a6557c2b2d972264471d592abdf954f9ec4da1a))
+
+## [5.23.11](https://github.com/SquadRules/mcp/compare/v5.23.10...v5.23.11) (2026-11-27)
+
+
+### Bug Fixes
+
+* **deps:** bump @lancedb/lancedb from 0.42.0-beta.26 to 0.42.0-beta.29 ([#351](https://github.com/SquadRules/mcp/issues/351)) ([63c16bd](https://github.com/SquadRules/mcp/commit/63c16bd4d9f1eb2197487ad60248f17d75835a96))
+* **deps:** bump i18next ([9aef646](https://github.com/SquadRules/mcp/commit/9aef6464004e77ee3683ca3f2cd28670f622cf75))
+* **deps:** bump i18next from 27.2.5 to 27.2.7 in the npm-production-minor-patch group ([#349](https://github.com/SquadRules/mcp/issues/349)) ([9aef646](https://github.com/SquadRules/mcp/commit/9aef6464004e77ee3683ca3f2cd28670f622cf75))
+
+## [5.23.10](https://github.com/SquadRules/mcp/compare/v5.23.9...v5.23.10) (2026-11-26)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 3 updates ([#344](https://github.com/SquadRules/mcp/issues/344)) ([5e37279](https://github.com/SquadRules/mcp/commit/5e372790dff26da6ad4167d159455db6eb6c8432))
+
+## [5.23.9](https://github.com/SquadRules/mcp/compare/v5.23.8...v5.23.9) (2026-11-26)
+
+
+### Bug Fixes
+
+* **deps:** bump @lancedb/lancedb from 0.42.0-beta.21 to 0.42.0-beta.26 ([#346](https://github.com/SquadRules/mcp/issues/346)) ([5f40a87](https://github.com/SquadRules/mcp/commit/5f40a8773ef54d21441c88d49249348a5a8d68c7))
+* **deps:** bump knip ([bce3f77](https://github.com/SquadRules/mcp/commit/bce3f7759b24087d0c776be5b9e34660581a2f23))
+* **deps:** bump knip from 6.47.0 to 6.48.0 in the npm-development-minor-patch group ([#345](https://github.com/SquadRules/mcp/issues/345)) ([bce3f77](https://github.com/SquadRules/mcp/commit/bce3f7759b24087d0c776be5b9e34660581a2f23))
+
+## [5.23.8](https://github.com/SquadRules/mcp/compare/v5.23.7...v5.23.8) (2026-11-24)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#342](https://github.com/SquadRules/mcp/issues/342)) ([cc67398](https://github.com/SquadRules/mcp/commit/cc6739842701e0bbd7508289d2346992faac5a1b))
+
+## [5.23.7](https://github.com/SquadRules/mcp/compare/v5.23.6...v5.23.7) (2026-11-23)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 10 updates ([#335](https://github.com/SquadRules/mcp/issues/335)) ([b8d92c6](https://github.com/SquadRules/mcp/commit/b8d92c6b4c8311c892dc4a2adf9828a947521e0a))
+
+## [5.23.6](https://github.com/SquadRules/mcp/compare/v5.23.5...v5.23.6) (2026-11-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @testing-library/jest-dom from 7.0.1 to 8.0.0 ([#338](https://github.com/SquadRules/mcp/issues/338)) ([3746eac](https://github.com/SquadRules/mcp/commit/3746eac7bc20da8a795d7b81afc0b21da2416e66))
+* **deps:** bump actions/dependency-review-action from 5.0.0 to 5.0.1 ([#334](https://github.com/SquadRules/mcp/issues/334)) ([0c05da9](https://github.com/SquadRules/mcp/commit/0c05da9dbb990395ebec66a94743e6d71f055bcb))
+* **deps:** bump actions/setup-go from 7.0.0 to 7.1.0 ([#332](https://github.com/SquadRules/mcp/issues/332)) ([7c01afa](https://github.com/SquadRules/mcp/commit/7c01afa60728f511377828f6031354d5aa8127c3))
+* **deps:** bump actions/upload-artifact from 5 to 7 ([#314](https://github.com/SquadRules/mcp/issues/314)) ([6749ddf](https://github.com/SquadRules/mcp/commit/6749ddf3ea72bbe3b27896c9745af8b52579bcc8))
+* **deps:** bump the npm-development-minor-patch group with 12 updates ([#336](https://github.com/SquadRules/mcp/issues/336)) ([4a75ce5](https://github.com/SquadRules/mcp/commit/4a75ce542372fdd56d672893cf075f33047b17a3))
+
+## [5.23.5](https://github.com/SquadRules/mcp/compare/v5.23.4...v5.23.5) (2026-11-22)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-development-minor-patch group ([#327](https://github.com/SquadRules/mcp/issues/327)) ([75a2466](https://github.com/SquadRules/mcp/commit/75a246689f1b8665e87e97e61cabdd3d72b99fa9))
+* **deps:** bump the npm-development-minor-patch group (eslint 10.15, playwright 1.65, knip 6.45, and 6 more) ([75a2466](https://github.com/SquadRules/mcp/commit/75a246689f1b8665e87e97e61cabdd3d72b99fa9))
+* **deps:** bump the npm-production-minor-patch group across 1 directory with 21 updates ([#326](https://github.com/SquadRules/mcp/issues/326)) ([7169d0c](https://github.com/SquadRules/mcp/commit/7169d0cb7ec943f84162a33f4093d38921e59dfd))
+
+## [5.23.4](https://github.com/SquadRules/mcp/compare/v5.23.3...v5.23.4) (2026-11-22)
+
+
+### Bug Fixes
+
+* **deps:** upgrade apache-arrow to 21 and @lancedb/lancedb to 0.42.0-beta.21 ([#324](https://github.com/SquadRules/mcp/issues/324)) ([79bf3e7](https://github.com/SquadRules/mcp/commit/79bf3e7b47505e42c0284db567fa9e799ae0b178))
+
+## [5.23.3](https://github.com/SquadRules/mcp/compare/v5.23.2...v5.23.3) (2026-11-22)
+
+
+### Bug Fixes
+
+* **deps:** bump actions/create-github-app-token from 2.2.2 to 3.3.0 ([#313](https://github.com/SquadRules/mcp/issues/313)) ([eee8814](https://github.com/SquadRules/mcp/commit/eee88149214c6a5ae1cf8385791a65daeae5da1f))
+* **deps:** bump actions/setup-go from 6.5.0 to 7.0.0 ([#312](https://github.com/SquadRules/mcp/issues/312)) ([18c071a](https://github.com/SquadRules/mcp/commit/18c071ac8ba3b3540475e0a353f8f02e723ab5ae))
+* **deps:** bump googleapis/release-please-action from 4.4.1 to 5.0.0 ([#311](https://github.com/SquadRules/mcp/issues/311)) ([eea38bf](https://github.com/SquadRules/mcp/commit/eea38bf00d9f1781fef1cadf1f5fd96e1cce28e6))
+
+## [5.23.2](https://github.com/SquadRules/mcp/compare/v5.23.1...v5.23.2) (2026-11-21)
+
+
+### Bug Fixes
+
+* **deps:** bump jsdom from 30.1.2 to 31.0.1 ([#317](https://github.com/SquadRules/mcp/issues/317)) ([c1d86ce](https://github.com/SquadRules/mcp/commit/c1d86cebe07b6d84d36b659f994f834399619035))
+
+## [5.23.1](https://github.com/SquadRules/mcp/compare/v5.23.0...v5.23.1) (2026-11-21)
+
+
+### Bug Fixes
+
+* **deps:** bump github/codeql-action/init from 4.38.2 to 4.39.3 ([#310](https://github.com/SquadRules/mcp/issues/310)) ([c98be6f](https://github.com/SquadRules/mcp/commit/c98be6f09d73a893b896e235f79681b8b12873eb))
+* **deps:** restore Dependabot version update PRs ([#307](https://github.com/SquadRules/mcp/issues/307)) ([d4afce2](https://github.com/SquadRules/mcp/commit/d4afce2d1939312d0a16cbeec974f28e49fea95a))
+
+## [5.23.0](https://github.com/SquadRules/mcp/compare/v5.22.1...v5.23.0) (2026-11-18)
+
+
+### Features
+
+* **embedding:** replace archived FastEmbed with Transformers.js local runtime ([#308](https://github.com/SquadRules/mcp/issues/308)) ([7aaf3e2](https://github.com/SquadRules/mcp/commit/7aaf3e2220f34d372e448cb8bf53c48c76d55421))
+
+## [5.22.1](https://github.com/SquadRules/mcp/compare/v5.22.0...v5.22.1) (2026-11-13)
+
+
+### Bug Fixes
+
+* **deps:** resolve npm security advisories ([#305](https://github.com/SquadRules/mcp/issues/305)) ([5b9a0fe](https://github.com/SquadRules/mcp/commit/5b9a0fee2ee676878457facddf228aaa0f7fd434))
+
 ## [5.22.0](https://github.com/SquadRules/mcp/compare/v5.21.0...v5.22.0) (2026-11-04)
 
 
