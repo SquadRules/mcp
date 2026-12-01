@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.23.14](https://github.com/SquadRules/mcp/compare/v5.23.13...v5.23.14) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump undici ([f147652](https://github.com/SquadRules/mcp/commit/f147652cfa9614c1dc71c9fd7c083bb3ca09e890))
+* **deps:** bump undici from 8.13.1 to 8.14.0 in the npm-production-minor-patch group ([#361](https://github.com/SquadRules/mcp/issues/361)) ([f147652](https://github.com/SquadRules/mcp/commit/f147652cfa9614c1dc71c9fd7c083bb3ca09e890))
+
 ## [5.23.13](https://github.com/SquadRules/mcp/compare/v5.23.12...v5.23.13) (2026-12-01)
 
 
