@@ -1,5 +1,5 @@
 ---
-version: "5.23.13"
+version: "5.23.14"
 slug: critic-loop-guide
 title: Critic Loop Integration and Mutation Gate Guide
 ---
