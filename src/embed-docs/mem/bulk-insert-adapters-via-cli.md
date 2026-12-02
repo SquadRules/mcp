@@ -1,6 +1,6 @@
 ---
 slug: bulk-insert-adapters-via-cli
-version: "5.23.14"
+version: "5.23.15"
 title: Bulk Insert Adapters via SQUADRULES CLI
 ---
 
