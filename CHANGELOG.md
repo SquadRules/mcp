@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.23.16](https://github.com/SquadRules/mcp/compare/v5.23.15...v5.23.16) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump @lancedb/lancedb from 0.42.0-beta.38 to 0.42.0 ([#369](https://github.com/SquadRules/mcp/issues/369)) ([ee9d82a](https://github.com/SquadRules/mcp/commit/ee9d82ae0ad1e2ffe28293faf677492608c7f50b))
+
 ## [5.23.15](https://github.com/SquadRules/mcp/compare/v5.23.14...v5.23.15) (2026-12-02)
 
 
