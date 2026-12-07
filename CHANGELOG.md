@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.23.17](https://github.com/SquadRules/mcp/compare/v5.23.16...v5.23.17) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump dompurify ([b07e59d](https://github.com/SquadRules/mcp/commit/b07e59db3a1192a3b84b137ed1c11ae00ec2015a))
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 in the npm-security group across 1 directory ([#376](https://github.com/SquadRules/mcp/issues/376)) ([b07e59d](https://github.com/SquadRules/mcp/commit/b07e59db3a1192a3b84b137ed1c11ae00ec2015a))
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#372](https://github.com/SquadRules/mcp/issues/372)) ([6d6ff9e](https://github.com/SquadRules/mcp/commit/6d6ff9e2a2e9200ddfde7718f9cc7bde3f4cc2ba))
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#374](https://github.com/SquadRules/mcp/issues/374)) ([eec6f3e](https://github.com/SquadRules/mcp/commit/eec6f3e91ea44381f5d6627cd630623cd977f048))
+
 ## [5.23.16](https://github.com/SquadRules/mcp/compare/v5.23.15...v5.23.16) (2026-12-03)
 
 
