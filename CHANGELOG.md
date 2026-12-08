@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.23.18](https://github.com/SquadRules/mcp/compare/v5.23.17...v5.23.18) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#377](https://github.com/SquadRules/mcp/issues/377)) ([d2a40ac](https://github.com/SquadRules/mcp/commit/d2a40ac266be1c28a9cf22224bfafd8f8c5a7bf8))
+
 ## [5.23.17](https://github.com/SquadRules/mcp/compare/v5.23.16...v5.23.17) (2026-12-07)
 
 
