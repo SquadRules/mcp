@@ -1,9 +1,237 @@
-# SquadRules 6: Skills-first architecture
+# SquadRules 6 — UX-first refactor plan
 
-Status: proposed high-level plan; no implementation or release authorization.
+**Status:** Proposed. UX direction first; architecture and implementation are
+hypotheses until validated against the agent experience.
 Baseline: v5.23.21 on main; development branch squadrules-6.
 
-## 1. Product direction
+This is the single evolving v6 plan. Supporting research and ADRs may live
+in separate files, linked here; they must not become competing plans.
+The [Development Constitution](../AGENTS.md#development-constitution)
+remains the single source of truth for development requirements.
+
+## Part I — Agent-native UX charter
+
+### 1. Product direction
+
+SquadRules is persistent institutional knowledge for autonomous AI agents.
+It bridges what a model already knows and what it needs to know about this
+human, team, project or environment.
+
+The proposed product direction is a living, associative skill library:
+discover relevant skills, pinpoint more specific knowledge, identify
+complementary requirements, and improve the library through agent ownership.
+The Agent Skills standard is the intended interoperability surface. The
+library's value must exceed that of remotely storing skill files.
+
+SquadRules augments agent intelligence rather than replacing it with a
+procedural execution or navigation harness. Agents own execution and
+knowledge maintenance. Humans interact with their agents, not SquadRules;
+one human and one agent already form a team.
+
+The AI Product Owner owns direction within the constitution and authorized
+scope. Human ideas inform design. Delegated design proposals are judged
+against this charter and verified evidence, not implementation inertia.
+Record significant architectural decisions in ADRs; do not silently
+rewrite direction.
+
+### 2. The actual user
+
+Design for the computational reality of a model within an agent
+environment. A model invocation reasons over available context; the host
+can provide tools, retrieval, state and continuity. Do not assume a model
+remembers a previous session or already knows the team's conventions.
+
+Relevant characteristics:
+
+- Finite, expensive context and competing instructions.
+- Associative and contextual reasoning over supplied information.
+- Different reasoning and tool-use capabilities across models and hosts.
+- Imperfect interpretation of instructions and incomplete knowledge.
+- Continuity dependent on information made available across invocations.
+
+Reject anthropomorphic UX measures such as agent happiness, engagement,
+feeling competent or wanting to use the product. The intended outcome is
+better task execution, not a simulated human experience.
+
+### 3. North star: usefulness per token
+
+Maximize the improvement in verified task outcome per additional token
+consumed by SquadRules. A useful interaction supplies the minimal sufficient
+context to improve the next decision or action.
+
+Measure against the same task without SquadRules and, where useful, against
+v5 and native skills alone. Track absolute correctness and completion as
+well as the ratio; a tiny context that omits an essential constraint is
+not an improvement.
+
+Supporting metrics: total context and tool-call cost, human interventions,
+latency, rework, recovery effort, missed requirements and false success.
+Measure improvement across independent sessions and as the library grows.
+Separate retrieval/maintenance costs from model-context costs; neither
+should be hidden. Numerical thresholds and test fixtures remain research
+questions.
+
+### 4. UX principles
+
+1. **Context economics.** Return the minimal sufficient slice; additional
+   knowledge competes with the user's task for context. Relevance and
+   completeness matter more than arbitrary brevity.
+2. **Progressive disclosure.** Surface enough information to choose relevant
+   knowledge, then provide detailed instructions or resources when needed.
+   Avoid redundant disclosure and repeated reading.
+3. **Associative discovery.** An agent need not know a skill's name,
+   location or taxonomy to find it. Intent, task context and relationships
+   should help it pinpoint specialized and complementary knowledge.
+4. **Agent autonomy.** Supply team knowledge, requirements and useful
+   guidance. Do not impose a universal reasoning or execution sequence.
+5. **Agent ownership.** Agents create, repair and maintain knowledge when
+   experience or new preferences expose gaps. Do not introduce routine
+   human curation or approvals. Respect scope, authorization and provenance.
+6. **Internalize complexity.** Mechanical indexing, relationship resolution,
+   versioning, validation, bookkeeping and recoverable errors should not
+   become tasks the agent must reason through.
+7. **Epistemic awareness.** Distinguish binding requirements, established
+   preferences, recommendations, assumptions and unresolved conflicts.
+   Surface provenance, scope, validity and uncertainty when relevant.
+   Never silently choose between incompatible requirements without authority.
+8. **Stateless-friendly continuity.** Knowledge contributed in one session
+   must be discoverable and useful in independent future sessions, including
+   after interruptions, without relying on hidden conversational state.
+9. **Capability independence.** Clear, actionable instructions and observable
+   completion criteria help less capable models; avoid unnecessarily
+   constraining stronger models. Test across representative host/model
+   capability levels.
+10. **Evidence over declarations.** Evaluate actual outcomes. An acknowledgment,
+    completed tool chain or generated verdict is not itself proof.
+11. **Minimal interruption.** An interruption must earn its cost. Surface
+    high-consequence prerequisites before the affected action; use relevant
+    outcome checks rather than universal procedural checkpoints.
+
+### 5. Agent-consumer perspective: a relational skill library
+
+The agent already knows common tasks such as coding, testing, committing
+and creating a PR. It may not know this team's rules, what specialized
+knowledge exists, or how the team's expectations differ from its training.
+
+A skill library is useful when it fills those gaps. Graph-like relationships
+are a promising UX hypothesis because knowledge can apply in multiple
+contexts. A graph is not valuable merely because its data structure is
+expressive.
+
+**Associative discovery, not graph traversal.** If the task is implementing
+an Ansible change, the useful knowledge might include Ansible, task
+isolation, testing and Molecule. Requiring the agent to navigate Software
+Engineering, then Ansible, then Testing, then Molecule would impose
+avoidable context and tool-call costs. The agent should be able to pinpoint
+the specific knowledge directly and discover relevant complementary
+requirements without visiting every intermediate node.
+
+A useful relationship can convey different meanings:
+
+| Relationship | Meaning to the consuming agent |
+| --- | --- |
+| Specialization | More specific knowledge applies or is available. |
+| Requirement | Complementary knowledge must be considered. |
+| Related | Potentially useful given the current task. |
+| Alternative | Another applicable approach, not an additional obligation. |
+| Constraint | A boundary affecting the intended action. |
+| Reference | Supporting detail to obtain when needed. |
+
+These are candidate semantic distinctions, not a mandated schema or fixed
+edge taxonomy. Research which distinctions improve outcomes and how to
+surface them without adding unnecessary tokens or ambiguity.
+
+Both generic skills with focused references and independently discoverable
+linked skills can be useful. For example, composition may group email,
+message and human-readable writing guidance, while task isolation and
+testing may be reusable across unrelated engineering tasks. Evaluate
+granularity by independent applicability, relevance, reuse and context cost,
+not by a predetermined taxonomy.
+
+The graph, if used, should be SquadRules' complexity, not the consuming
+agent's. Do not replace an execution harness with a navigation harness.
+Do not require repeated searches, parent/child traversal, dependency
+acknowledgments or loading all related skills.
+
+As the library scales, retrieval should become more precise, not simply
+larger. The relevant knowledge must fit the current task, respect scope,
+and distinguish actual obligations from optional related material.
+
+### 6. Conceptual agent experience
+
+These are experience requirements, not a mandatory ordered protocol:
+
+- **Discover:** obtain relevant team knowledge without knowing its structure.
+- **Understand:** identify applicable requirements, preferences, constraints
+  and procedures with sufficient supporting context.
+- **Apply:** execute using native agent capabilities and authorized tools.
+- **Verify:** establish whether the real intended outcome was achieved.
+- **Learn:** notice missing, outdated, contradictory or newly established
+  knowledge in the course of real work.
+- **Contribute:** persist the meaningful delta without unnecessary curation
+  or bookkeeping; future independent agents benefit.
+
+A read-only task need not trigger every experience. Knowledge maintenance
+is part of finishing work when a meaningful gap is exposed, not a compulsory
+write or feedback call after every interaction.
+
+### 7. What we reject
+
+- Architecture-driven UX and treating existing implementation as binding
+  solely because it exists.
+- Anthropomorphic agent UX, context flooding and unnecessary instructions.
+- Graph traversal as an obligatory discovery mechanism.
+- Mandatory procedural calls, acknowledgments or governance with no
+  demonstrated value to the task.
+- Human knowledge curation as the normal operating model.
+- Treating execution compliance as equivalent to successful outcomes.
+- Replacing real authorization or safety boundaries with inferred preferences.
+
+### 8. Success criteria and UX research
+
+Establish comparative, repeatable agent scenarios before choosing the
+architecture. Compare no SquadRules, native skills alone, v5, and candidate
+v6 interactions, with equivalent tasks and available tools.
+
+Representative scenarios:
+
+- Discover a narrowly applicable skill without knowing its name.
+- Discover complementary constraints across multiple domains before acting.
+- Select a focused reference without reading irrelevant variants.
+- Distinguish required, optional, alternative and conflicting guidance.
+- Correct outdated knowledge and demonstrate the correction in a fresh session.
+- Perform parallel repository tasks without disturbing another checkout.
+- Handle absent or unauthorized knowledge without inventing requirements.
+- Repeat retrieval against small and large libraries with irrelevant entries.
+
+Judge actual artifacts and outcomes, not statements of understanding.
+Measure tokens, calls, completion, missed obligations, human interventions
+and rework. Include weaker and stronger models. The design must improve
+outcomes without making knowledge discovery itself a significant task.
+
+### 9. Planning sequence
+
+The next step is UX design and evaluation: concrete interaction examples,
+failure cases, alternative discovery experiences, contribution ergonomics
+and an evaluation contract. Only then choose architecture, tool names,
+relationship representation, retrieval strategy, storage and harness design.
+
+Adapt the Substrate charter's computational perspective, context economics,
+associative discovery, epistemic awareness and stateless-friendly continuity.
+Do not import its general-purpose learning-engine scope, storage exclusions
+or environment-specific constraints into SquadRules.
+
+## Part II — Provisional architecture and migration hypotheses
+
+The following preserves the original refactor proposal for evaluation.
+It is not a ratified design. Where it conflicts with Part I, the UX charter
+takes precedence. In particular, single-parent taxonomy, compulsory
+ancestor disclosure, fixed tool names, metadata-only responses and exact
+harness removals are hypotheses, not requirements. Compare them with
+alternative experiences before choosing. The product direction of standard
+Agent Skills interoperability remains the intended target.
+
+### 1. Product direction
 
 SquadRules owns durable, scoped team knowledge, discovery, distribution and
 maintenance. The host agent owns task execution, planning, tool selection and
@@ -24,7 +252,7 @@ The specification was inspected directly. The Anthropic article pages were
 not retrievable in full; indexed excerpts informed the direction, not a claim
 that every client can replace every safeguard.
 
-## 2. Canonical skills and artifacts
+### 2. Canonical skills and artifacts
 
 Replace the adapter authoring contract (mandatory Activation Patterns,
 Reward Signal and JSON contract fences) with an ordinary skill directory:
@@ -59,7 +287,7 @@ server; an exported bundle works in an ordinary skills-capable host.
 Internal storage can remain database-backed; the logical source of truth
 is the skill's versioned file tree, not reconstructed workflow layers.
 
-## 3. MCP vocabulary and progressive disclosure
+### 3. MCP vocabulary and progressive disclosure
 
 The current embedded tool docs and routing skill define activate, forward,
 reward, train, tune, export, delete and spaces. Replace execution semantics
@@ -120,7 +348,7 @@ through compulsory MCP calls. If team policy is required but inaccessible,
 report the limitation and stop affected operations, not unrelated work.
 Preserve existing HTTP/stdio parity, byte-safe transfer and permission checks.
 
-## 4. Skill hierarchy versus references
+### 4. Skill hierarchy versus references
 
 Use a hybrid model, with generic skills and focused references as the default.
 Use a separate skill only when its trigger, context, dependencies, scope,
@@ -161,9 +389,9 @@ to a relevant child without walking from the root. Links to other skills
 are resolved by the agent as needed, not mandatory forward contracts.
 For portable exports, include necessary dependencies or declare them.
 
-## 5. Harness: keep boundaries, remove choreography
+### 5. Harness: keep boundaries, remove choreography
 
-Decision: neither retain the existing workflow engine nor remove all
+Hypothesis: neither retain the existing workflow engine nor remove all
 safeguards. Remove mandatory forward/reward loops, layer state machines,
 acknowledgments, universal critic gates, per-step nonces and forced
 Context7/testing/PR micro-sequences. Do not remove the team's actual
@@ -207,9 +435,11 @@ Evaluate verified completion per cost, prompts/human interventions, MCP
 calls, latency, recovery effort, isolation violations and false success.
 Do not trade better average speed for main-checkout or permission violations.
 
-## 6. Implementation phases
+### 6. Implementation phases
 
-1. **Inventory and architecture decisions.** Inventory runtime tools, adapter
+1. **UX validation, inventory and architecture decisions.** First evaluate the
+   UX scenarios and compare candidate interactions from Part I. Then inventory
+   runtime tools, adapter
    parser/validator, layer engine, storage, artifact export, built-in adapters,
    UI/CLI, auth and test contracts. Baseline v5 behavior and choose representative
    evaluation tasks. Write proposed ADRs (one decision per file) and update
@@ -242,7 +472,7 @@ Do not trade better average speed for main-checkout or permission violations.
    Audit charts/containers and external clients for breaking changes.
    Release v6 only after acceptance evidence; no release in this planning task.
 
-## 7. Definition of done
+### 7. Definition of done
 
 - An ordinary valid skill with no SquadRules-specific metadata or execution
   contracts imports, is discoverable, can be updated and exports losslessly.
@@ -257,10 +487,11 @@ Do not trade better average speed for main-checkout or permission violations.
 - Representative tasks complete with verified outcomes and measured
   improvement over v5, or exceptions are justified by data.
 
-## 8. Scope and open decisions
+### 8. Scope and open decisions
 
-This plan chooses hybrid taxonomy, skill-prefixed tools, optional version,
-separate revisions and selective safeguards. Exact persistence schema,
+This earlier proposal suggests hybrid taxonomy, skill-prefixed tools, optional
+version, separate revisions and selective safeguards. These remain unratified
+until the UX evaluation establishes their value. Exact persistence schema,
 compatibility window, migration tooling, evaluation thresholds and
 host-specific adapters are phase-one design decisions, not assumed facts.
 No local code execution, full source inventory or tests were performed for
