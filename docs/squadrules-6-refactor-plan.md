@@ -211,9 +211,17 @@ outcomes without making knowledge discovery itself a significant task.
 
 ### 9. Planning sequence
 
-Initial UX artifact: [ideal JSON client interaction transcript](examples/squadrules-6-client-workflow.json).
-It illustrates discovery, selective reading, independent execution, evidence-based
-skill maintenance and fresh-session reuse. It is an experiment, not an API contract.
+Client UX scenarios (complete Markdown transcripts with JSON exchanges):
+
+- [01 — Implement, improve and reuse skills](examples/squadrules-6-client-workflows/01-implement-and-improve.md)
+- [02 — Familiar task](examples/squadrules-6-client-workflows/02-familiar-task.md)
+- [03 — Generic skill with focused references](examples/squadrules-6-client-workflows/03-generic-skill-references.md)
+- [04 — No relevant knowledge](examples/squadrules-6-client-workflows/04-no-relevant-knowledge.md)
+- [05 — Conflicting binding requirements](examples/squadrules-6-client-workflows/05-conflicting-requirements.md)
+- [06 — Concurrent skill update](examples/squadrules-6-client-workflows/06-concurrent-skill-update.md)
+
+These are UX experiments, not API contracts. They replace the initial
+monolithic JSON transcript; its original revision remains in Git history.
 
 The next step is UX design and evaluation: concrete interaction examples,
 failure cases, alternative discovery experiences, contribution ergonomics
