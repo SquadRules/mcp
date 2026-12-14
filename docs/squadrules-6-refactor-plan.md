@@ -211,6 +211,10 @@ outcomes without making knowledge discovery itself a significant task.
 
 ### 9. Planning sequence
 
+Initial UX artifact: [ideal JSON client interaction transcript](examples/squadrules-6-client-workflow.json).
+It illustrates discovery, selective reading, independent execution, evidence-based
+skill maintenance and fresh-session reuse. It is an experiment, not an API contract.
+
 The next step is UX design and evaluation: concrete interaction examples,
 failure cases, alternative discovery experiences, contribution ergonomics
 and an evaluation contract. Only then choose architecture, tool names,
