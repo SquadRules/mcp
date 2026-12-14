@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.23.22](https://github.com/SquadRules/mcp/compare/v5.23.21...v5.23.22) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump helmet from 8.3.0 to 9.0.0 ([#389](https://github.com/SquadRules/mcp/issues/389)) ([2256617](https://github.com/SquadRules/mcp/commit/225661715b089c412164e5a64a86eeb0065c593e))
+
 ## [5.23.21](https://github.com/SquadRules/mcp/compare/v5.23.20...v5.23.21) (2026-12-11)
 
 
