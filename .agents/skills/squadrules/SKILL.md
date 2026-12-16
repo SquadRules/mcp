@@ -1,7 +1,7 @@
 ---
 name: squadrules
 description: >-
-  SquadRules action routing skill for structured workflow execution.
+  List SquadRules spaces and adapter counts or run a team workflow.
   When loaded and a SquadRules MCP server is connected, this skill routes action
   intents through the activate → forward → reward chain so that adapters
   provide deterministic, auditable task execution. Trigger on action intents
@@ -31,6 +31,17 @@ intents through the `activate` → `forward` → `reward` chain. The MCP tool
 calls are visible in IDE panels and logs — that is intentional. Humans can
 observe passively, but they should never need to act on or interact with
 SquadRules directly.
+
+## List spaces
+
+For a space listing, call the connected SquadRules `spaces` tool directly with
+its defaults. Include adapter titles only when requested. A listing is read-only
+and needs no activation or reward. Use the actual result, including an empty
+list. Never substitute a different service or a local store for a remote account.
+
+If the host requests OAuth, use its Connect flow and retry the read once after
+sign-in. Never ask for tokens in chat. If the tool is missing, report that the
+host has not exposed it. A missing tool alone cannot establish an OAuth failure.
 
 ## How routing works (summary)
 

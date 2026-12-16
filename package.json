@@ -72,6 +72,7 @@
     "prebuild": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true})\" && npm run verify:clean && npm run version:sync-skills && ts-node scripts/build-embed-docs.ts",
     "verify:clean": "node scripts/lint-verify-clean-source.mjs",
     "prepare": "husky",
+    "build:chatgpt": "node scripts/build-chatgpt-plugin.mjs",
     "build:tgz": "mkdir -p artifacts && npm pack --pack-destination artifacts",
     "test:tgz": "node scripts/ci-test-tgz-install.mjs",
     "test:package-local": "npm run build:tgz && npm run test:tgz",

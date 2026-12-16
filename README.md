@@ -27,6 +27,8 @@ Details: [adapter design principles](docs/adapter-design-principles.md) and the
 
 ## Manual installation
 
+For the hosted ChatGPT integration, see the [ChatGPT plugin](plugins/chatgpt/README.md).
+
 You need [Node.js](https://nodejs.org/) 24 or newer and an AI app that supports
 MCP, the connection that lets your AI use SquadRules.
 
