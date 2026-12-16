@@ -1,5 +1,65 @@
 # Changelog
 
+## [5.23.22](https://github.com/SquadRules/mcp/compare/v5.23.21...v5.23.22) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump helmet from 8.3.0 to 9.0.0 ([#389](https://github.com/SquadRules/mcp/issues/389)) ([2256617](https://github.com/SquadRules/mcp/commit/225661715b089c412164e5a64a86eeb0065c593e))
+
+## [5.23.21](https://github.com/SquadRules/mcp/compare/v5.23.20...v5.23.21) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#384](https://github.com/SquadRules/mcp/issues/384)) ([61eeed2](https://github.com/SquadRules/mcp/commit/61eeed234c6917f496ec64ee647c20d3355fcb5f))
+
+## [5.23.20](https://github.com/SquadRules/mcp/compare/v5.23.19...v5.23.20) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 8 updates ([#382](https://github.com/SquadRules/mcp/issues/382)) ([4adafbc](https://github.com/SquadRules/mcp/commit/4adafbc41a1a84dcb6c5388d473f71dbfed09dea))
+
+## [5.23.19](https://github.com/SquadRules/mcp/compare/v5.23.18...v5.23.19) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** bump @tanstack/react-query ([a384688](https://github.com/SquadRules/mcp/commit/a38468889702b8678ab4915e073880a5bcec2f74))
+* **deps:** bump @tanstack/react-query from 5.108.5 to 5.108.6 in the npm-production-minor-patch group ([#380](https://github.com/SquadRules/mcp/issues/380)) ([a384688](https://github.com/SquadRules/mcp/commit/a38468889702b8678ab4915e073880a5bcec2f74))
+
+## [5.23.18](https://github.com/SquadRules/mcp/compare/v5.23.17...v5.23.18) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#377](https://github.com/SquadRules/mcp/issues/377)) ([d2a40ac](https://github.com/SquadRules/mcp/commit/d2a40ac266be1c28a9cf22224bfafd8f8c5a7bf8))
+
+## [5.23.17](https://github.com/SquadRules/mcp/compare/v5.23.16...v5.23.17) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump dompurify ([b07e59d](https://github.com/SquadRules/mcp/commit/b07e59db3a1192a3b84b137ed1c11ae00ec2015a))
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 in the npm-security group across 1 directory ([#376](https://github.com/SquadRules/mcp/issues/376)) ([b07e59d](https://github.com/SquadRules/mcp/commit/b07e59db3a1192a3b84b137ed1c11ae00ec2015a))
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#372](https://github.com/SquadRules/mcp/issues/372)) ([6d6ff9e](https://github.com/SquadRules/mcp/commit/6d6ff9e2a2e9200ddfde7718f9cc7bde3f4cc2ba))
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#374](https://github.com/SquadRules/mcp/issues/374)) ([eec6f3e](https://github.com/SquadRules/mcp/commit/eec6f3e91ea44381f5d6627cd630623cd977f048))
+
+## [5.23.16](https://github.com/SquadRules/mcp/compare/v5.23.15...v5.23.16) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump @lancedb/lancedb from 0.42.0-beta.38 to 0.42.0 ([#369](https://github.com/SquadRules/mcp/issues/369)) ([ee9d82a](https://github.com/SquadRules/mcp/commit/ee9d82ae0ad1e2ffe28293faf677492608c7f50b))
+
+## [5.23.15](https://github.com/SquadRules/mcp/compare/v5.23.14...v5.23.15) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** resolve npm security advisories ([#366](https://github.com/SquadRules/mcp/issues/366)) ([2aedff5](https://github.com/SquadRules/mcp/commit/2aedff5761068196205e31b06f928407f506377f))
+
 ## [5.23.14](https://github.com/SquadRules/mcp/compare/v5.23.13...v5.23.14) (2026-12-01)
 
 
