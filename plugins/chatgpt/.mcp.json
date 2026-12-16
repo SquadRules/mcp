@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "squadrules": {
+      "type": "streamable-http",
+      "url": "https://mcp.squadrules.com/mcp",
+      "headers": {},
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
