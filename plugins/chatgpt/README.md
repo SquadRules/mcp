@@ -17,8 +17,10 @@ node --test tests/scripts/chatgpt-plugin.test.mjs
 ```
 
 Upload `artifacts/squadrules-chatgpt-oauth.zip` as the complete package.
-The [builder](../../scripts/build-chatgpt-plugin.mjs) reads public discovery
-metadata from the MCP origin. It checks the resource URL, issuer, authorization
+The [builder](../../scripts/build-chatgpt-plugin.mjs) sends a credential-free MCP
+`initialize` request and requires HTTP 401 with a Bearer challenge. It reads
+the advertised metadata only from the configured MCP origin and rejects
+redirects and login pages. It checks the resource URL, issuer, authorization
 and token endpoints, PKCE S256 and registration endpoint before writing the ZIP.
 The package requests OAuth with dynamic client registration (DCR). ChatGPT
 registers its own client. No Codex session, client secret or service token is

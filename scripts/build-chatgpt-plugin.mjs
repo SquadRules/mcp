@@ -36,7 +36,29 @@ async function discover(request) {
     assert(response.ok, name + ' returned HTTP ' + response.status);
     return response.json();
   }
-  const resource = await get('oauth-protected-resource/mcp');
+  // Probe without credentials. A login page or an edge redirect cannot start
+  // MCP authorization. Never forward a challenge to an arbitrary origin.
+  const challenge = await request(endpoint, {
+    method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000),
+    headers: { Accept: 'application/json, text/event-stream', 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0', id: 1, method: 'initialize',
+      params: {
+        protocolVersion: '2025-11-25', capabilities: {},
+        clientInfo: { name: 'squadrules-plugin-check', version: '1.0.0' }
+      }
+    })
+  });
+  await challenge.body?.cancel();
+  assert.equal(challenge.status, 401, 'Expected HTTP 401 on unauthenticated MCP initialization');
+  const bearer = challenge.headers.get('www-authenticate') ?? '';
+  assert.match(bearer, /^Bearer\s/i, 'Missing Bearer challenge');
+  const metadataUrl = bearer.match(/\bresource_metadata="([^"]+)"/i)?.[1];
+  const resourcePath = ['oauth-protected-resource', 'oauth-protected-resource/mcp']
+    .find((name) => metadataUrl === origin + '/.well-known/' + name);
+  assert(resourcePath, 'Missing or unexpected protected resource metadata URL');
+
+  const resource = await get(resourcePath);
   assert.equal(resource.resource, endpoint, 'Unexpected protected resource');
   const oidc = await get('openid-configuration');
   assert.deepEqual(resource.authorization_servers, [https(oidc.issuer)], 'Issuer mismatch');

@@ -13,9 +13,14 @@ const endpoints = {
   token_endpoint: issuer + '/protocol/openid-connect/token'
 };
 
+const metadataUrl = origin + '/.well-known/oauth-protected-resource/mcp';
+const challenge = (url) => new Response(null, {
+  status: 401, headers: { 'WWW-Authenticate': 'Bearer realm="mcp", resource_metadata="' + url + '"' }
+});
+
 function discovery(overrides = {}) {
   const documents = new Map([
-    [origin + '/.well-known/oauth-protected-resource/mcp', {
+    [metadataUrl, {
       resource: origin + '/mcp', authorization_servers: [issuer], ...endpoints
     }],
     [origin + '/.well-known/openid-configuration', {
@@ -25,6 +30,13 @@ function discovery(overrides = {}) {
     }]
   ]);
   return async (url, options) => {
+    if (url === origin + '/mcp') {
+      assert.equal(options.redirect, 'manual');
+      assert.equal(options.method, 'POST');
+      assert.equal(JSON.parse(options.body).method, 'initialize');
+      assert(!new Headers(options.headers).has('authorization'));
+      return challenge(metadataUrl);
+    }
     assert.equal(options.redirect, 'error');
     assert.deepEqual(options.headers, { Accept: 'application/json' });
     assert(documents.has(url), 'Unexpected network request');
@@ -69,7 +81,19 @@ test('refuse broken discovery instead of silently publishing an incomplete conne
     { token_endpoint: 'http://login.example.org/token' }, { code_challenge_methods_supported: ['plain'] },
     { authorization_endpoint: issuer + '/different' }, { token_endpoint: 'https://other.example.org/token' }
   ]) await assert.rejects(packageFiles({ request: discovery(invalid) }));
-  await assert.rejects(packageFiles({ request: async () => new Response(null, { status: 403 }) }), /HTTP 403/);
+});
+
+test('reject redirects, HTML login pages and invalid Bearer challenges before discovery', async () => {
+  for (const response of [
+    new Response(null, { status: 302 }), new Response('<html>Sign in</html>'),
+    new Response(null, { status: 403 }), new Response(null, { status: 401 }),
+    challenge('https://other.example.org/.well-known/oauth-protected-resource')
+  ]) {
+    let calls = 0;
+    await assert.rejects(packageFiles({ request: async () => { calls++; return response; } }),
+      /HTTP 401|Bearer challenge|metadata URL/);
+    assert.equal(calls, 1);
+  }
 });
 
 test('offline build keeps DCR and never fabricates OAuth endpoints', async () => {
