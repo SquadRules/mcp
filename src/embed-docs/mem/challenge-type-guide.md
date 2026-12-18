@@ -1,5 +1,5 @@
 ---
-version: "5.23.23"
+version: "5.23.24"
 slug: challenge-type-guide
 title: Challenge Type Selection Guide
 ---
