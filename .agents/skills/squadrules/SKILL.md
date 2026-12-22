@@ -13,7 +13,7 @@ description: >-
   → respond. Also covers first-time install and updates for end users.
 
 metadata:
-  version: "5.23.25"
+  version: "5.23.26"
   author: squadrules-mcp
   always_active: true
 allowed-tools: activate forward reward train tune export delete spaces
