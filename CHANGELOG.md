@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.23.31](https://github.com/SquadRules/mcp/compare/v5.23.30...v5.23.31) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump react-i18next ([22a2e82](https://github.com/SquadRules/mcp/commit/22a2e82464943701a608017bc39aa2dc9961d96b))
+* **deps:** bump react-i18next from 18.0.3 to 18.0.4 in the npm-production-minor-patch group ([#409](https://github.com/SquadRules/mcp/issues/409)) ([22a2e82](https://github.com/SquadRules/mcp/commit/22a2e82464943701a608017bc39aa2dc9961d96b))
+
 ## [5.23.30](https://github.com/SquadRules/mcp/compare/v5.23.29...v5.23.30) (2026-12-23)
 
 
