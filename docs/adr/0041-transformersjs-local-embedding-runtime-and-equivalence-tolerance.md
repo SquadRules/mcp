@@ -2,9 +2,18 @@
 
 ## Status
 
-Proposed — decision taken by the #252 task owner 2026-11-18; implementation
-lands with PR #308. Reconcile to Accepted when the replacement and its
-golden-vector gate are on `main`.
+Accepted — reconciled 2026-12-23 against the code. The replacement and its
+golden-vector gate are on `main` via [PR #308](https://github.com/SquadRules/mcp/pull/308)
+(commit `7aaf3e22`), shipped in `v5.23.28` (npm `@latest`). Evidence:
+`package.json` pins `@huggingface/transformers@4.3.2` with no `fastembed`
+dependency; the permanent regression gate lives in
+`tests/integration/embedding/golden-vectors.test.ts` (+ `golden-child.mjs`);
+the equal-width identity notice is implemented in
+`src/services/vector-store/lancedb/lance-store-metadata.ts`; the temporary
+`scripts/embedding-equivalence/` infra is absent, as the Evidence section
+states. Decision was taken by the #252 task owner 2026-11-18. Body preserved
+unchanged; the former Proposed clause ("reconcile to Accepted when the
+replacement and its golden-vector gate are on `main`") is fulfilled.
 
 Date: 2026-11-18
 
