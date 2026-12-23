@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.23.28](https://github.com/SquadRules/mcp/compare/v5.23.27...v5.23.28) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump hono ([9992a06](https://github.com/SquadRules/mcp/commit/9992a06162ac68bb7347154935c30604f8fdd1e4))
+* **deps:** bump hono from 4.13.18 to 4.13.28 in the npm-security group across 1 directory ([#404](https://github.com/SquadRules/mcp/issues/404)) ([9992a06](https://github.com/SquadRules/mcp/commit/9992a06162ac68bb7347154935c30604f8fdd1e4))
+
 ## [5.23.27](https://github.com/SquadRules/mcp/compare/v5.23.26...v5.23.27) (2026-12-23)
 
 
