@@ -1,5 +1,5 @@
 ---
-version: "5.23.30"
+version: "5.23.31"
 slug: adapter-migration
 title: Adapter Migration Workflow
 ---
