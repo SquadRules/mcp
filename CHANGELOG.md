@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.23.30](https://github.com/SquadRules/mcp/compare/v5.23.29...v5.23.30) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump knip ([6f032a3](https://github.com/SquadRules/mcp/commit/6f032a3cd3e90d593b9beea5aeafc89bc86f52ba))
+* **deps:** bump knip from 6.56.2 to 6.57.0 in the npm-development-minor-patch group ([#411](https://github.com/SquadRules/mcp/issues/411)) ([6f032a3](https://github.com/SquadRules/mcp/commit/6f032a3cd3e90d593b9beea5aeafc89bc86f52ba))
+
 ## [5.23.29](https://github.com/SquadRules/mcp/compare/v5.23.28...v5.23.29) (2026-12-23)
 
 
