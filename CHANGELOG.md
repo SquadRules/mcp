@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.23.27](https://github.com/SquadRules/mcp/compare/v5.23.26...v5.23.27) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump es-toolkit ([908971e](https://github.com/SquadRules/mcp/commit/908971e1f4d239b17347a4fe8e0a609c13b81a0a))
+* **deps:** bump es-toolkit from 1.52.0 to 1.54.0 in the npm-security group across 1 directory ([#402](https://github.com/SquadRules/mcp/issues/402)) ([908971e](https://github.com/SquadRules/mcp/commit/908971e1f4d239b17347a4fe8e0a609c13b81a0a))
+
 ## [5.23.26](https://github.com/SquadRules/mcp/compare/v5.23.25...v5.23.26) (2026-12-22)
 
 
