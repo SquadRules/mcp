@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.23.29](https://github.com/SquadRules/mcp/compare/v5.23.28...v5.23.29) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.2 ([#387](https://github.com/SquadRules/mcp/issues/387)) ([7a436be](https://github.com/SquadRules/mcp/commit/7a436be7bcd8214b12cbc222ae0d8fa5432a4b6c))
+* **deps:** bump the npm-development-minor-patch group across 1 directory with 16 updates ([#398](https://github.com/SquadRules/mcp/issues/398)) ([44cff5e](https://github.com/SquadRules/mcp/commit/44cff5ee2471a3b6d978614f68e8b6312f671f47))
+
 ## [5.23.28](https://github.com/SquadRules/mcp/compare/v5.23.27...v5.23.28) (2026-12-23)
 
 
