@@ -1,5 +1,5 @@
 ---
-version: "5.23.29"
+version: "5.23.30"
 slug: protocol-linking-guide
 title: Adapter Linking Guide
 ---
