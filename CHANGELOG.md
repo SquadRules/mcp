@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.23.32](https://github.com/SquadRules/mcp/compare/v5.23.31...v5.23.32) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** bump i18next ([92d695d](https://github.com/SquadRules/mcp/commit/92d695dbbb1b40c4ca2c34206de1319a04876876))
+* **deps:** bump i18next from 27.2.15 to 27.2.16 in the npm-production-minor-patch group ([#415](https://github.com/SquadRules/mcp/issues/415)) ([92d695d](https://github.com/SquadRules/mcp/commit/92d695dbbb1b40c4ca2c34206de1319a04876876))
+* **deps:** bump vite ([559105c](https://github.com/SquadRules/mcp/commit/559105c8d3ba06426d2017d9a433551be34983ce))
+* **deps:** bump vite from 8.4.4 to 8.4.5 in the npm-development-minor-patch group ([#416](https://github.com/SquadRules/mcp/issues/416)) ([559105c](https://github.com/SquadRules/mcp/commit/559105c8d3ba06426d2017d9a433551be34983ce))
+
 ## [5.23.31](https://github.com/SquadRules/mcp/compare/v5.23.30...v5.23.31) (2026-12-23)
 
 
