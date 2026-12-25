@@ -1,5 +1,6 @@
 import type { Express, Request, Response } from 'express';
-import { AUTH_CALLBACK_BASE_URL, KEYCLOAK_INTERNAL_URL, KEYCLOAK_REALM, KEYCLOAK_URL } from '../config.js';
+import { AUTH_CALLBACK_BASE_URL, AUTH_MODE, KEYCLOAK_INTERNAL_URL, KEYCLOAK_REALM, KEYCLOAK_URL } from '../config.js';
+import { CF_ACCESS_JWT_AUTH_MODE } from '../config/cf-access.js';
 import { structuredLogger } from '../utils/structured-logger.js';
 
 function keycloakFetchBase(): string {
@@ -138,6 +139,27 @@ async function proxyToKeycloak(
 }
 
 export function setupClientRegistrationProxy(app: Express): void {
+  if (AUTH_MODE === CF_ACCESS_JWT_AUTH_MODE) {
+    // Cloudflare Access owns Dynamic Client Registration at the edge; the origin must not
+    // proxy to (or require) Keycloak. Clean 404 JSON, never an upstream call.
+    const unavailable = (req: Request, res: Response) => {
+      setCorsHeaders(req, res);
+      res.status(404).json({
+        error: 'not_supported',
+        message: 'Dynamic client registration is served by the Cloudflare Access edge in AUTH_MODE=cf_access_jwt.'
+      });
+    };
+    const rootPath = '/.well-known/clients-registrations/openid-connect';
+    app.options(rootPath, optionsHandler);
+    app.options(`${rootPath}/:clientId`, optionsHandler);
+    app.post(rootPath, unavailable);
+    app.post(`${rootPath}/:clientId`, unavailable);
+    app.get(rootPath, unavailable);
+    app.get(`${rootPath}/:clientId`, unavailable);
+    app.put(`${rootPath}/:clientId`, unavailable);
+    app.delete(`${rootPath}/:clientId`, unavailable);
+    return;
+  }
   const realm = KEYCLOAK_REALM?.trim();
   const base = keycloakFetchBase();
   if (!realm || !base) {

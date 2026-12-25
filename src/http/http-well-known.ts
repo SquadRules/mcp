@@ -19,29 +19,46 @@
 import type { Express, Request, Response } from 'express';
 import {
   AUTH_CALLBACK_BASE_URL,
+  AUTH_MODE,
   KEYCLOAK_URL,
   KEYCLOAK_INTERNAL_URL,
   KEYCLOAK_REALM,
   KEYCLOAK_CLI_CLIENT_ID,
   OIDC_SCOPES_SUPPORTED
 } from '../config.js';
+import { CF_ACCESS_JWT_AUTH_MODE } from '../config/cf-access.js';
+import { AUTH_CF_TEAM_DOMAIN } from '../config/cf-access-env.js';
 import { structuredLogger } from '../utils/structured-logger.js';
 import { setupClientRegistrationProxy } from './http-client-registration-proxy.js';
 
+/** True when Cloudflare Access (the edge) is the authorization server for this deployment. */
+export function isCfAccessMode(): boolean {
+  return AUTH_MODE === CF_ACCESS_JWT_AUTH_MODE;
+}
+
+/**
+ * Protected Resource Metadata (RFC 9728). In cf_access_jwt mode no Keycloak-derived URL may
+ * appear: `authorization_servers` names the team domain and the Keycloak-specific endpoint
+ * hints are omitted. The edge shadows these paths in production; this keeps direct origin
+ * probes honest.
+ */
 export function buildProtectedResourceMetadata(): Record<string, unknown> {
   const base = AUTH_CALLBACK_BASE_URL.replace(/\/$/, '');
   const resource = `${base}/mcp`;
-  const issuer = KEYCLOAK_URL
-    ? `${KEYCLOAK_URL.replace(/\/$/, '')}/realms/${KEYCLOAK_REALM}`
-    : '';
-
   const metadata: Record<string, unknown> = {
     resource,
-    authorization_servers: issuer ? [issuer] : [],
     scopes_supported: OIDC_SCOPES_SUPPORTED,
     bearer_methods_supported: ['header'],
     resource_name: 'SquadRules MCP'
   };
+  if (isCfAccessMode()) {
+    metadata['authorization_servers'] = AUTH_CF_TEAM_DOMAIN ? [AUTH_CF_TEAM_DOMAIN] : [];
+    return metadata;
+  }
+  const issuer = KEYCLOAK_URL
+    ? `${KEYCLOAK_URL.replace(/\/$/, '')}/realms/${KEYCLOAK_REALM}`
+    : '';
+  metadata['authorization_servers'] = issuer ? [issuer] : [];
   if (issuer) {
     metadata['authorization_endpoint'] = `${issuer}/protocol/openid-connect/auth`;
     metadata['token_endpoint'] = `${issuer}/protocol/openid-connect/token`;
@@ -89,6 +106,13 @@ export function setupWellKnown(app: Express): void {
   app.options('/.well-known/oauth-protected-resource', optionsHandler);
   app.options('/.well-known/oauth-protected-resource/mcp', optionsHandler);
 
+  if (isCfAccessMode()) {
+    // Cloudflare Access is the single authorization server: no origin DCR proxy and no
+    // Keycloak AS-metadata fetch. The edge serves its own metadata for these paths.
+    setupCfAccessAuthorizationServerMetadata(app);
+    return;
+  }
+
   setupClientRegistrationProxy(app);
 
   setupAuthorizationServerMetadata(app);
@@ -97,6 +121,45 @@ export function setupWellKnown(app: Express): void {
 // ---------------------------------------------------------------------------
 // Authorization Server Metadata proxy (RFC 8414)
 // ---------------------------------------------------------------------------
+
+/** Minimal, self-consistent AS document for cf_access_jwt mode — never touches Keycloak. */
+export function buildCfAccessAuthorizationServerMetadata(): Record<string, unknown> {
+  const team = AUTH_CF_TEAM_DOMAIN.replace(/\/+$/, '');
+  return {
+    issuer: team,
+    jwks_uri: `${team}/cdn-cgi/access/certs`,
+    authorization_servers: team ? [team] : [],
+    grant_types_supported: ['authorization_code', 'refresh_token'],
+    code_challenge_methods_supported: ['S256']
+  };
+}
+
+/** CORS + OPTIONS plumbing shared by the well-known handlers. */
+function setCors(req: Request, res: Response): void {
+  const origin = req.headers.origin;
+  if (origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+}
+
+function setupCfAccessAuthorizationServerMetadata(app: Express): void {
+  const handler = (req: Request, res: Response) => {
+    setCors(req, res);
+    res.json(buildCfAccessAuthorizationServerMetadata());
+  };
+  const optionsHandler = (req: Request, res: Response) => {
+    setCors(req, res);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, MCP-Protocol-Version');
+    res.setHeader('Access-Control-Max-Age', '86400');
+    res.status(204).end();
+  };
+  for (const path of ['/.well-known/oauth-authorization-server', '/.well-known/openid-configuration']) {
+    app.get(path, handler);
+    app.options(path, optionsHandler);
+  }
+}
 
 /** Cache upstream metadata to avoid per-request round-trips. */
 let authServerMetadataCache: { data: Record<string, unknown>; expiresAt: number } | null = null;

@@ -18,6 +18,7 @@ import {
   OIDC_GROUPS_ALLOWLIST
 } from '../config.js';
 import { structuredLogger } from '../utils/structured-logger.js';
+import { isCfAccessJwtMode } from './http-auth-oidc-redirect.js';
 import {
   buildOidcEndSessionRedirectUrl,
   redirectBrowserToOidcLogin
@@ -99,6 +100,11 @@ export function setupAuthCallback(app: express.Express): void {
   app.get('/auth/logout', (req: Request, res: Response) => {
     const idHint = peekOidcIdTokenHintFromSession(req);
     res.clearCookie(SESSION_COOKIE_NAME, COOKIE_CLEAR_OPTIONS);
+    if (isCfAccessJwtMode()) {
+      // Session and IdP SSO are edge-owned in cf_access_jwt mode; no Keycloak RP logout.
+      res.redirect(302, '/ui/');
+      return;
+    }
     const base = AUTH_CALLBACK_BASE_URL?.trim().replace(/\/$/, '');
     if (AUTH_ENABLED && base) {
       const resume = `${base}${AUTH_CONTINUE_SIGNIN_PATH}`;
@@ -120,6 +126,15 @@ export function setupAuthCallback(app: express.Express): void {
   app.get('/auth/logged-out', redirectContinueSignin);
 
   app.get('/auth/callback', async (req: Request, res: Response) => {
+    if (isCfAccessJwtMode()) {
+      // The edge owns the whole authorization-code flow in cf_access_jwt mode; there is no origin
+      // callback to serve. 404 (not 503) so nothing suggests Keycloak env is missing or retryable.
+      res.status(404).json({
+        error: 'not_found',
+        message: 'OIDC callback is owned by Cloudflare Access in AUTH_MODE=cf_access_jwt.'
+      });
+      return;
+    }
     if (!AUTH_ENABLED || !KEYCLOAK_URL || !SESSION_SECRET || !AUTH_CALLBACK_BASE_URL) {
       res.status(503).json({
         error: 'Auth not configured',
