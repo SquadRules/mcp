@@ -7,9 +7,15 @@
  */
 import type { Response } from 'express';
 import crypto from 'crypto';
-import { KEYCLOAK_URL, KEYCLOAK_REALM, KEYCLOAK_CLIENT_ID, AUTH_CALLBACK_BASE_URL } from '../config.js';
+import { KEYCLOAK_URL, KEYCLOAK_REALM, KEYCLOAK_CLIENT_ID, AUTH_CALLBACK_BASE_URL, AUTH_MODE } from '../config.js';
+import { CF_ACCESS_JWT_AUTH_MODE } from '../config/cf-access.js';
 import { oidcStateStore } from '../services/oidc-state-store.js';
 import { structuredLogger } from '../utils/structured-logger.js';
+
+/** True when the Cloudflare Access edge owns login: no origin Keycloak redirect may be issued. */
+export function isCfAccessJwtMode(): boolean {
+  return AUTH_MODE === CF_ACCESS_JWT_AUTH_MODE;
+}
 
 
 export function buildOidcAuthorizationUrl(state: string, codeChallenge: string): string {
@@ -51,7 +57,7 @@ export function buildOidcEndSessionRedirectUrl(postLogoutRedirectUri: string, id
 
 /** Allocate PKCE state and redirect the browser to the IdP authorization endpoint. */
 export function redirectBrowserToOidcLogin(res: Response): boolean {
-  if (!AUTH_CALLBACK_BASE_URL) {
+  if (!AUTH_CALLBACK_BASE_URL || isCfAccessJwtMode()) {
     return false;
   }
   const state = crypto.randomBytes(16).toString('base64url');
@@ -68,6 +74,10 @@ export function redirectBrowserToOidcLogin(res: Response): boolean {
 
 /** Register PKCE state and return the authorization URL (for JSON login_url). */
 export function createOidcLoginUrlForApiResponse(): string {
+  if (isCfAccessJwtMode()) {
+    // Login is edge-owned in cf_access_jwt mode; callers must not emit a Keycloak URL.
+    throw new Error('OIDC login URLs are unavailable when AUTH_MODE=cf_access_jwt');
+  }
   const state = crypto.randomBytes(16).toString('base64url');
   const codeVerifier = crypto.randomBytes(32).toString('base64url');
   const codeChallenge = crypto.createHash('sha256').update(codeVerifier).digest('base64url').replace(/=/g, '');
