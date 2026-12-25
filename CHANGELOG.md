@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.24.1](https://github.com/SquadRules/mcp/compare/v5.24.0...v5.24.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** bump @qdrant/js-client-rest ([cee7c99](https://github.com/SquadRules/mcp/commit/cee7c991fa0e93bd8e1175e5bf495d99d78e2b73))
+* **deps:** bump @qdrant/js-client-rest from 1.20.0 to 1.21.0 in the npm-production-minor-patch group ([#420](https://github.com/SquadRules/mcp/issues/420)) ([cee7c99](https://github.com/SquadRules/mcp/commit/cee7c991fa0e93bd8e1175e5bf495d99d78e2b73))
+* **deps:** bump the npm-development-minor-patch group with 3 updates ([#421](https://github.com/SquadRules/mcp/issues/421)) ([c9fe776](https://github.com/SquadRules/mcp/commit/c9fe776890db3bf3c295207b81f76bfabfecd97c))
+
 ## [5.24.0](https://github.com/SquadRules/mcp/compare/v5.23.32...v5.24.0) (2026-12-25)
 
 
