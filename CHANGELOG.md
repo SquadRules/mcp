@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.24.0](https://github.com/SquadRules/mcp/compare/v5.23.32...v5.24.0) (2026-12-25)
+
+
+### Features
+
+* **auth:** add Cloudflare Access JWT origin trust mode ([#418](https://github.com/SquadRules/mcp/issues/418)) ([cf98636](https://github.com/SquadRules/mcp/commit/cf9863653da387a54a613e14e5fbe8b30010e02d))
+
 ## [5.23.32](https://github.com/SquadRules/mcp/compare/v5.23.31...v5.23.32) (2026-12-24)
 
 
