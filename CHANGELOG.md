@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.24.3](https://github.com/SquadRules/mcp/compare/v5.24.2...v5.24.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** bump @tanstack/react-query ([9caaeef](https://github.com/SquadRules/mcp/commit/9caaeef2666f14783371590ac62db3d4812bceff))
+* **deps:** bump @tanstack/react-query from 5.108.9 to 5.108.10 in the npm-production-minor-patch group ([#426](https://github.com/SquadRules/mcp/issues/426)) ([9caaeef](https://github.com/SquadRules/mcp/commit/9caaeef2666f14783371590ac62db3d4812bceff))
+* **deps:** bump ts-jest ([fc2e54f](https://github.com/SquadRules/mcp/commit/fc2e54ff0220030f1b2c2f541e26bcc4e0a0df0c))
+* **deps:** bump ts-jest from 29.4.15 to 29.4.16 in the npm-development-minor-patch group ([#427](https://github.com/SquadRules/mcp/issues/427)) ([fc2e54f](https://github.com/SquadRules/mcp/commit/fc2e54ff0220030f1b2c2f541e26bcc4e0a0df0c))
+
 ## [5.24.2](https://github.com/SquadRules/mcp/compare/v5.24.1...v5.24.2) (2026-12-28)
 
 
