@@ -1,6 +1,6 @@
 ---
 slug: author-adapter
-version: "5.24.3"
+version: "5.24.4"
 title: Author Adapter (Create / Review / Refactor)
 ---
 
