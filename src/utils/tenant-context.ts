@@ -10,11 +10,14 @@ import { AsyncLocalStorage } from 'async_hooks';
 import { v5 as uuidv5 } from 'uuid';
 import {
   AUTH_ENABLED,
+  AUTH_MODE,
+  AUTH_CF_PERSONAL_SPACE_ID,
   SQUADRULES_APP_SPACE_ID,
   SQUADRULES_SIMPLE_PERSONAL_REALM,
   SQUADRULES_SIMPLE_PERSONAL_SPACE_ID,
   SQUADRULES_SIMPLE_PERSONAL_UUIDV5_SEED
 } from '../config.js';
+import { CF_ACCESS_JWT_AUTH_MODE } from '../config/cf-access.js';
 import { resolveSpaceParamForContext } from './resolve-space-param.js';
 
 /** Sentinel space when AUTH is on but no auth context (strict isolation; not shared with tenants). */
@@ -214,6 +217,19 @@ function normalizeGroupFullPath(value: string): string {
   return withLeading.replace(/\/+/g, '/');
 }
 
+/**
+ * Personal space id override for `AUTH_MODE=cf_access_jwt` (pure, unit-testable).
+ * When the mode is cf_access_jwt and `override` is non-empty, that exact value becomes the personal
+ * space for EVERY authenticated identity — user tokens and service tokens (`sub: service:<name>`)
+ * alike — so a single-user deployment can pin it to the pre-auth `space:personal` and keep data
+ * written while `AUTH_ENABLED=false`. Group spaces are never overridden. Outside cf mode the
+ * override is ignored even when set, so a Keycloak deployment cannot accidentally share one space.
+ */
+export function cfPersonalSpaceOverride(authMode: string, override: string): string {
+  if (authMode !== CF_ACCESS_JWT_AUTH_MODE) return '';
+  return (override || '').trim();
+}
+
 function fromAuthPayload(
   sub: string,
   groupNames: string[],
@@ -228,7 +244,7 @@ function fromAuthPayload(
   const realmSlug = normalizeRealmSlug(realm);
   const issuerKey = normalizeIssuer(iss, realmSlug);
   const personalUuid = uuidv5(`${issuerKey}\nuser\n${sub}`, SPACE_ID_NAMESPACE);
-  const personal = `user:${realmSlug}:${personalUuid}`;
+  const personal = cfPersonalSpaceOverride(AUTH_MODE, AUTH_CF_PERSONAL_SPACE_ID) || `user:${realmSlug}:${personalUuid}`;
   const groupSpaces: string[] = [];
   const spaceNamesById: Record<string, string> = { [personal]: 'Personal' };
   const seen = new Set<string>();

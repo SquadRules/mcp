@@ -24,6 +24,8 @@ import {
 } from '../config.js';
 import { applyOidcGroupsAllowlist } from './oidc-profile-claims.js';
 import { validateBearerToken, type AuthPayload } from './bearer-validate.js';
+import { handleCfAccessAuth } from './http-auth-cf-access.js';
+import { CF_ACCESS_JWT_AUTH_MODE } from '../config/cf-access.js';
 import { getSpaceContext, runWithSpaceContext, type SpaceContext } from '../utils/tenant-context.js';
 import { structuredLogger } from '../utils/structured-logger.js';
 import { setWwwAuthenticate } from './http-www-authenticate.js';
@@ -217,6 +219,13 @@ export async function authMiddleware(req: Request, res: Response, next: NextFunc
     }
     req.spaceContext = ctx;
     runWithSpaceContext(ctx, () => next());
+  }
+
+  // Cloudflare Access trust mode: identity solely from the signed edge header; no session,
+  // no Bearer, no login redirect (401 JSON only). See ./http-auth-cf-access.ts.
+  if (AUTH_MODE === CF_ACCESS_JWT_AUTH_MODE) {
+    await handleCfAccessAuth(req, res, getSpaceContext, runNext);
+    return;
   }
 
   if (hasSession) {

@@ -8,6 +8,8 @@ import path from 'path';
 import { parseOidcScopesSupported } from './http/oidc-scopes.js';
 import { normalizeRedisUrl } from './utils/normalize-redis-url.js';
 import { assertStdioConfigConsistency, AUTH_ENABLED, TRANSPORT_TYPE } from './config/runtime-mode.js';
+import { assertCfAccessConfigConsistency, CF_ACCESS_JWT_AUTH_MODE } from './config/cf-access.js';
+import { authAudiences, authIssuersBase, expandLoopbackAliases, splitEnvList } from './config/auth-issuer-audience.js';
 import {
   SQUADRULES_LOCAL_ARTIFACT_DIRS_DEFAULT,
   parseLocalArtifactDirHints
@@ -138,6 +140,8 @@ export { AUTH_ENABLED, isQdrantConfigured, TRANSPORT_TYPE } from './config/runti
 // Checked first: a contradictory local profile should hear the mode error, not the
 // clustered auth-env error below.
 assertStdioConfigConsistency(TRANSPORT_TYPE, AUTH_ENABLED);
+// Cloudflare Access trust mode has its own required set (AUTH_ENABLED + team domain + AUD).
+assertCfAccessConfigConsistency(process.env);
 export const KEYCLOAK_URL = getEnvString('KEYCLOAK_URL', '');
 /** When set, used for server-side calls (e.g. token exchange). When unset, KEYCLOAK_URL is used. Use keycloak:8080 in Docker. */
 export const KEYCLOAK_INTERNAL_URL = getEnvString('KEYCLOAK_INTERNAL_URL', '');
@@ -160,8 +164,21 @@ export const OIDC_SCOPES_SUPPORTED: readonly string[] = parseOidcScopesSupported
   process.env['SQUADRULES_OIDC_SCOPES_SUPPORTED']
 );
 
-/** When set to oidc_bearer, Bearer tokens are validated (issuer, audience, exp); when unset, Bearer presence only (backward compat). */
+/** AUTH_MODE values: `oidc_bearer` (Keycloak JWT validation) | `cf_access_jwt` (Cloudflare Access header trust, see ./config/cf-access.ts) | '' (Bearer presence only). */
 export const AUTH_MODE = getEnvString('AUTH_MODE', '');
+/** AUTH_MODE value for the Cloudflare Access JWT trust path (origin verifies `Cf-Access-Jwt-Assertion` only). */
+export { CF_ACCESS_JWT_AUTH_MODE } from './config/cf-access.js';
+/** Resolved cf_access_jwt settings; read once, like every env here. See `./config/cf-access-env.ts`. */
+export {
+  AUTH_CF_TEAM_DOMAIN,
+  AUTH_CF_AUD,
+  AUTH_CF_JWKS_URL,
+  AUTH_CF_ALLOWED_EMAILS,
+  AUTH_CF_ALLOWED_SUBS,
+  AUTH_CF_ALLOWED_SERVICE_NAMES,
+  AUTH_CF_CLOCK_TOLERANCE_SEC,
+  AUTH_CF_PERSONAL_SPACE_ID
+} from './config/cf-access-env.js';
 /** Comma-separated list of trusted JWT issuers (e.g. http://keycloak:8080/realms/squadrules-dev). Required when AUTH_MODE=oidc_bearer. */
 export const AUTH_TRUSTED_ISSUERS_STRING = getEnvString('AUTH_TRUSTED_ISSUERS', '');
 /** Comma-separated list of allowed JWT audiences (e.g. squadrules-mcp). Required when AUTH_MODE=oidc_bearer. */
@@ -249,9 +266,11 @@ export const SERVER_PORT = getEnvInt('SERVER_PORT', 3000);
 // AUTH_ENABLED (resolved in the runtime-mode section) defaults to true for clustered
 // http and false for local stdio. Explicitly true with incomplete auth env is a startup
 // error; unset with incomplete auth env, the server stays fail-closed at request time.
+// In AUTH_MODE=cf_access_jwt the edge (Cloudflare Access) is the authorization server: the
+// Keycloak vars are not demanded and cf-access.ts's own required set is enforced above.
 const AUTH_ENABLED_EXPLICIT = process.env['AUTH_ENABLED'] !== undefined;
 
-if (AUTH_ENABLED && AUTH_ENABLED_EXPLICIT) {
+if (AUTH_ENABLED && AUTH_ENABLED_EXPLICIT && AUTH_MODE !== CF_ACCESS_JWT_AUTH_MODE) {
   const missing: string[] = [];
   if (!KEYCLOAK_URL.trim()) missing.push('KEYCLOAK_URL');
   if (!KEYCLOAK_REALM.trim()) missing.push('KEYCLOAK_REALM');
@@ -302,46 +321,18 @@ export function getQdrantCollection(defaultValue = 'squadrules'): string {
   return getEnvString('QDRANT_COLLECTION', defaultValue);
 }
 
-// Trusted issuers: from env, or from KEYCLOAK_URL/REALM when unset. Add loopback alias (localhost <-> 127.0.0.1) so tokens match either.
-const _authIssuersFromEnv = AUTH_TRUSTED_ISSUERS_STRING.split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
-const _authIssuersBase =
-  _authIssuersFromEnv.length > 0
-    ? _authIssuersFromEnv
-    : KEYCLOAK_URL && KEYCLOAK_REALM
-      ? [`${KEYCLOAK_URL.replace(/\/$/, '')}/realms/${KEYCLOAK_REALM}`]
-      : [];
-const _authIssuersExpanded: string[] = [];
-for (const iss of _authIssuersBase) {
-  _authIssuersExpanded.push(iss);
-  if (iss.includes('localhost')) {
-    const other = iss.replace(/localhost/g, '127.0.0.1');
-    if (!_authIssuersExpanded.includes(other)) _authIssuersExpanded.push(other);
-  } else if (iss.includes('127.0.0.1')) {
-    const other = iss.replace(/127\.0\.0\.1/g, 'localhost');
-    if (!_authIssuersExpanded.includes(other)) _authIssuersExpanded.push(other);
-  }
-}
-export const AUTH_TRUSTED_ISSUERS = _authIssuersExpanded;
-
-// Allowed audiences: from env if set (explicit config wins), or default to server + CLI client IDs + account.
-// If AUTH_ALLOWED_AUDIENCES is explicitly set, use it as-is (no magic injection).
-const _authAudFromEnv = AUTH_ALLOWED_AUDIENCES_STRING.split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
-const _authAudDefault: string[] = [];
-if (KEYCLOAK_CLIENT_ID) _authAudDefault.push(KEYCLOAK_CLIENT_ID);
-if (KEYCLOAK_CLI_CLIENT_ID && KEYCLOAK_CLI_CLIENT_ID !== KEYCLOAK_CLIENT_ID) {
-  _authAudDefault.push(KEYCLOAK_CLI_CLIENT_ID);
-}
-const _authAudBase = _authAudFromEnv.length > 0 ? _authAudFromEnv : _authAudDefault;
-// Add "account" for Keycloak access tokens when we have realm issuers
-const _hasKeycloakRealm = _authIssuersBase.some((u) => u.includes('/realms/'));
-export const AUTH_ALLOWED_AUDIENCES =
-  _hasKeycloakRealm && !_authAudBase.includes('account')
-    ? [..._authAudBase, 'account']
-    : _authAudBase;
+// Trusted issuers: from env, or from KEYCLOAK_URL/REALM when unset; loopback alias added.
+// Derivation lives in ./config/auth-issuer-audience.ts (pure, unit-testable; config.ts is at max-lines).
+const _authIssuersBase = authIssuersBase(KEYCLOAK_URL, KEYCLOAK_REALM, splitEnvList(AUTH_TRUSTED_ISSUERS_STRING));
+export const AUTH_TRUSTED_ISSUERS = expandLoopbackAliases(_authIssuersBase);
+// Allowed audiences: explicit env wins as-is (no magic injection), else server + CLI client IDs,
+// plus `account` for Keycloak realm issuers whose access tokens carry it.
+export const AUTH_ALLOWED_AUDIENCES = authAudiences({
+  fromEnv: splitEnvList(AUTH_ALLOWED_AUDIENCES_STRING),
+  keycloakClientId: KEYCLOAK_CLIENT_ID,
+  keycloakCliClientId: KEYCLOAK_CLI_CLIENT_ID,
+  issuersBase: _authIssuersBase
+});
 /** Embedded mem / default search space when AUTH_ENABLED=false; must follow space model (e.g. space:squadrules-app). */
 export const SQUADRULES_APP_SPACE_ID = getEnvString('SQUADRULES_APP_SPACE_ID', 'space:squadrules-app');
 /** Simple-mode writable personal space id when AUTH_ENABLED=false and UUIDv5 seed override is not provided. */

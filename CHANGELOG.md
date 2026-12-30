@@ -1,5 +1,117 @@
 # Changelog
 
+## [5.24.3](https://github.com/SquadRules/mcp/compare/v5.24.2...v5.24.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** bump @tanstack/react-query ([9caaeef](https://github.com/SquadRules/mcp/commit/9caaeef2666f14783371590ac62db3d4812bceff))
+* **deps:** bump @tanstack/react-query from 5.108.9 to 5.108.10 in the npm-production-minor-patch group ([#426](https://github.com/SquadRules/mcp/issues/426)) ([9caaeef](https://github.com/SquadRules/mcp/commit/9caaeef2666f14783371590ac62db3d4812bceff))
+* **deps:** bump ts-jest ([fc2e54f](https://github.com/SquadRules/mcp/commit/fc2e54ff0220030f1b2c2f541e26bcc4e0a0df0c))
+* **deps:** bump ts-jest from 29.4.15 to 29.4.16 in the npm-development-minor-patch group ([#427](https://github.com/SquadRules/mcp/issues/427)) ([fc2e54f](https://github.com/SquadRules/mcp/commit/fc2e54ff0220030f1b2c2f541e26bcc4e0a0df0c))
+
+## [5.24.2](https://github.com/SquadRules/mcp/compare/v5.24.1...v5.24.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-development-minor-patch group with 2 updates ([#424](https://github.com/SquadRules/mcp/issues/424)) ([fc91a26](https://github.com/SquadRules/mcp/commit/fc91a260dece3c944bafc8007b7a0849e2410055))
+* **deps:** bump the npm-production-minor-patch group with 2 updates ([#423](https://github.com/SquadRules/mcp/issues/423)) ([aca8eb9](https://github.com/SquadRules/mcp/commit/aca8eb9eb8fcf039c364e01da48ff5339ac4d338))
+
+## [5.24.1](https://github.com/SquadRules/mcp/compare/v5.24.0...v5.24.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** bump @qdrant/js-client-rest ([cee7c99](https://github.com/SquadRules/mcp/commit/cee7c991fa0e93bd8e1175e5bf495d99d78e2b73))
+* **deps:** bump @qdrant/js-client-rest from 1.20.0 to 1.21.0 in the npm-production-minor-patch group ([#420](https://github.com/SquadRules/mcp/issues/420)) ([cee7c99](https://github.com/SquadRules/mcp/commit/cee7c991fa0e93bd8e1175e5bf495d99d78e2b73))
+* **deps:** bump the npm-development-minor-patch group with 3 updates ([#421](https://github.com/SquadRules/mcp/issues/421)) ([c9fe776](https://github.com/SquadRules/mcp/commit/c9fe776890db3bf3c295207b81f76bfabfecd97c))
+
+## [5.24.0](https://github.com/SquadRules/mcp/compare/v5.23.32...v5.24.0) (2026-12-25)
+
+
+### Features
+
+* **auth:** add Cloudflare Access JWT origin trust mode ([#418](https://github.com/SquadRules/mcp/issues/418)) ([cf98636](https://github.com/SquadRules/mcp/commit/cf9863653da387a54a613e14e5fbe8b30010e02d))
+
+## [5.23.32](https://github.com/SquadRules/mcp/compare/v5.23.31...v5.23.32) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** bump i18next ([92d695d](https://github.com/SquadRules/mcp/commit/92d695dbbb1b40c4ca2c34206de1319a04876876))
+* **deps:** bump i18next from 27.2.15 to 27.2.16 in the npm-production-minor-patch group ([#415](https://github.com/SquadRules/mcp/issues/415)) ([92d695d](https://github.com/SquadRules/mcp/commit/92d695dbbb1b40c4ca2c34206de1319a04876876))
+* **deps:** bump vite ([559105c](https://github.com/SquadRules/mcp/commit/559105c8d3ba06426d2017d9a433551be34983ce))
+* **deps:** bump vite from 8.4.4 to 8.4.5 in the npm-development-minor-patch group ([#416](https://github.com/SquadRules/mcp/issues/416)) ([559105c](https://github.com/SquadRules/mcp/commit/559105c8d3ba06426d2017d9a433551be34983ce))
+
+## [5.23.31](https://github.com/SquadRules/mcp/compare/v5.23.30...v5.23.31) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump react-i18next ([22a2e82](https://github.com/SquadRules/mcp/commit/22a2e82464943701a608017bc39aa2dc9961d96b))
+* **deps:** bump react-i18next from 18.0.3 to 18.0.4 in the npm-production-minor-patch group ([#409](https://github.com/SquadRules/mcp/issues/409)) ([22a2e82](https://github.com/SquadRules/mcp/commit/22a2e82464943701a608017bc39aa2dc9961d96b))
+
+## [5.23.30](https://github.com/SquadRules/mcp/compare/v5.23.29...v5.23.30) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump knip ([6f032a3](https://github.com/SquadRules/mcp/commit/6f032a3cd3e90d593b9beea5aeafc89bc86f52ba))
+* **deps:** bump knip from 6.56.2 to 6.57.0 in the npm-development-minor-patch group ([#411](https://github.com/SquadRules/mcp/issues/411)) ([6f032a3](https://github.com/SquadRules/mcp/commit/6f032a3cd3e90d593b9beea5aeafc89bc86f52ba))
+
+## [5.23.29](https://github.com/SquadRules/mcp/compare/v5.23.28...v5.23.29) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.2 ([#387](https://github.com/SquadRules/mcp/issues/387)) ([7a436be](https://github.com/SquadRules/mcp/commit/7a436be7bcd8214b12cbc222ae0d8fa5432a4b6c))
+* **deps:** bump the npm-development-minor-patch group across 1 directory with 16 updates ([#398](https://github.com/SquadRules/mcp/issues/398)) ([44cff5e](https://github.com/SquadRules/mcp/commit/44cff5ee2471a3b6d978614f68e8b6312f671f47))
+
+## [5.23.28](https://github.com/SquadRules/mcp/compare/v5.23.27...v5.23.28) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump hono ([9992a06](https://github.com/SquadRules/mcp/commit/9992a06162ac68bb7347154935c30604f8fdd1e4))
+* **deps:** bump hono from 4.13.18 to 4.13.28 in the npm-security group across 1 directory ([#404](https://github.com/SquadRules/mcp/issues/404)) ([9992a06](https://github.com/SquadRules/mcp/commit/9992a06162ac68bb7347154935c30604f8fdd1e4))
+
+## [5.23.27](https://github.com/SquadRules/mcp/compare/v5.23.26...v5.23.27) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump es-toolkit ([908971e](https://github.com/SquadRules/mcp/commit/908971e1f4d239b17347a4fe8e0a609c13b81a0a))
+* **deps:** bump es-toolkit from 1.52.0 to 1.54.0 in the npm-security group across 1 directory ([#402](https://github.com/SquadRules/mcp/issues/402)) ([908971e](https://github.com/SquadRules/mcp/commit/908971e1f4d239b17347a4fe8e0a609c13b81a0a))
+
+## [5.23.26](https://github.com/SquadRules/mcp/compare/v5.23.25...v5.23.26) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 9 updates ([#400](https://github.com/SquadRules/mcp/issues/400)) ([f898ba4](https://github.com/SquadRules/mcp/commit/f898ba441b129651600bf7b4cf0f829728222019))
+
+## [5.23.25](https://github.com/SquadRules/mcp/compare/v5.23.24...v5.23.25) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group with 5 updates ([#397](https://github.com/SquadRules/mcp/issues/397)) ([0c648e9](https://github.com/SquadRules/mcp/commit/0c648e909168c193b3c977150fa1fbefba5158bf))
+
+## [5.23.24](https://github.com/SquadRules/mcp/compare/v5.23.23...v5.23.24) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production-minor-patch group across 1 directory with 5 updates ([#394](https://github.com/SquadRules/mcp/issues/394)) ([96a7330](https://github.com/SquadRules/mcp/commit/96a73305f4148d016be49deef4d057a992e447a5))
+
+## [5.23.23](https://github.com/SquadRules/mcp/compare/v5.23.22...v5.23.23) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** resolve npm security advisories ([#392](https://github.com/SquadRules/mcp/issues/392)) ([130a6e0](https://github.com/SquadRules/mcp/commit/130a6e035f36ce50006a315e92f980105b9245b0))
+
 ## [5.23.22](https://github.com/SquadRules/mcp/compare/v5.23.21...v5.23.22) (2026-12-14)
 
 
