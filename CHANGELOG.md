@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.24.4](https://github.com/SquadRules/mcp/compare/v5.24.3...v5.24.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** resolve npm security advisories ([#429](https://github.com/SquadRules/mcp/issues/429)) ([ef145c8](https://github.com/SquadRules/mcp/commit/ef145c8e2175351a9f177f85c475939f6161febd))
+
 ## [5.24.3](https://github.com/SquadRules/mcp/compare/v5.24.2...v5.24.3) (2026-12-29)
 
 
