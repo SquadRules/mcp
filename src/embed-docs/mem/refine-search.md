@@ -1,5 +1,5 @@
 ---
-version: "5.24.4"
+version: "5.24.5"
 slug: refine-search
 title: Get help refining your search
 ---
