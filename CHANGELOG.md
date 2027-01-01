@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.24.7](https://github.com/SquadRules/mcp/compare/v5.24.6...v5.24.7) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-development-minor-patch group with 2 updates ([#438](https://github.com/SquadRules/mcp/issues/438)) ([9c59851](https://github.com/SquadRules/mcp/commit/9c59851f75626d0eb016032d4cd399c89a6d77c0))
+
 ## [5.24.6](https://github.com/SquadRules/mcp/compare/v5.24.5...v5.24.6) (2026-12-31)
 
 
